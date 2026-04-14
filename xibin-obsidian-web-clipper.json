@@ -1,0 +1,41 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "Ivan",
+	"behavior": "create",
+	"noteContentFormat": "{{content}}",
+	"properties": [
+		{
+			"name": "标题",
+			"value": "{% set noHanTitle = title|replace:\\\"/[\\\\u3400-\\\\u9FFF\\\\uF900-\\\\uFAFF]/gu\\\":\\\"\\\" %} {% if noHanTitle == title %} {{\\\"Translation of titles into Chinese\\\"}}-{{title}} {% else %} {{title}} {% endif %}",
+			"type": "text"
+		},
+		{
+			"name": "链接",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "作者",
+			"value": "{{author|split:\\\", \\\"|wikilink|join}}",
+			"type": "text"
+		},
+		{
+			"name": "创建时间",
+			"value": "{{date}}",
+			"type": "text"
+		},
+		{
+			"name": "摘要",
+			"value": "{{\\\"用一句中文概括文章的主题和核心结论，适合作为知识库摘要。要求：只输出一句话，不换行，不加引号，不加项目符号；尽量具体，避免空话、营销语，以及本文介绍了、这篇文章讲了等套话；保留必要的中英文术语，并保持中英文之间的自然空格；优先写清文章讨论的对象、关键做法或核心结论，写成可直接复用的陈述句；避免使用过于抽象或包装化的表述；尽量控制在 40 到 70 个字。\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "tags",
+			"value": "clippings,{{\\\"Analyze the article and output exactly 5 additional tags in comma-separated format. Together with the existing tag clippings, the final total must be 6 tags. Tags must be valid Obsidian tags: no spaces, no # prefix. Use Chinese tags by default unless necessary for company names, person names, or abbreviations. If a tag would contain spaces, remove the spaces, for example: ClaudeCode, OpenAI, NewYorkTimes. Exactly one tag must be selected from: UI设计, AI, 编程, 经济, 效率, 产品. Choose the remaining tags based on the article's topic, mentioned people, companies, or products. Do not output more than 5 tags. Do not repeat similar tags. Output tags only, separated by commas, with no explanation.\\\"}}",
+			"type": "multitext"
+		}
+	],
+	"triggers": [],
+	"noteNameFormat": "{% set noHanTitle = title|replace:\"/[\\\\u3400-\\\\u9FFF\\\\uF900-\\\\uFAFF]/gu\":\"\" %} {% if noHanTitle == title %} {{\"Translation of titles into Chinese\"}}-{{title}} {% else %} {{title}} {% endif %}",
+	"path": "剪藏文件"
+}
